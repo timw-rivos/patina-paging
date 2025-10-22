@@ -1,8 +1,8 @@
 //! Paging
 //!
-//! Implementation for identity mapped page table management for x64 and aarch64.
-//! This library provides structures that allow building, installing, and editing
-//! page tables in a no_std environment and without the use of Alloc.
+//! Implementation for identity mapped page table management for x64, aarch64, and
+//! riscv64.  This library provides structures that allow building, installing, and
+//! editing page tables in a no_std environment and without the use of Alloc.
 //!
 //! The [`PageTable`] trait provides the interface for managing page tables.
 //! The caller must provide an implementation of the [`page_allocator::PageAllocator`]
@@ -73,6 +73,7 @@ pub(crate) mod structs;
 mod tests;
 pub mod x64;
 use bitflags::bitflags;
+pub mod riscv64;
 
 pub type PtResult<T> = Result<T, PtError>;
 
@@ -229,7 +230,7 @@ pub trait PageTable {
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum PagingType {
-    // 5-level paging, only supported on x64.
+    // 5-level paging, only supported on x64 and riscv64.
     Paging5Level,
     // 4-level paging.
     Paging4Level,

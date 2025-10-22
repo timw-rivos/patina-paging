@@ -15,6 +15,7 @@ RUSTC_TARGET = "debug"
 [env.release]
 RUSTC_PROFILE = "release"
 RUSTC_TARGET = "release"
+RUSTC_BACKTRACE = 1
 
 [tasks.build-x64]
 description = """Builds patina_paging crate as UEFI target.
@@ -37,6 +38,17 @@ Example:
 clear = true
 command = "cargo"
 args = ["build", "--target", "aarch64-unknown-uefi", "@@split(BUILD_FLAGS, )", "@@split(UEFI_CRATES, )"]
+
+[tasks.build-riscv64]
+description = """Builds patina_paging crate as ELF.
+
+Example:
+    `cargo make build-riscv64`
+    `cargo make -p release build-riscv64`
+"""
+clear = true
+command = "cargo"
+args = ["build", "--target", "riscv64gc-unknown-none-elf", "@@split(BUILD_FLAGS, )", "@@split(UEFI_CRATES, )"]
 
 [tasks.check_json]
 description = "Checks rust code for errors with results in JSON. Example `cargo make check_json`"
