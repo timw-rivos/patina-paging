@@ -38,6 +38,18 @@ clear = true
 command = "cargo"
 args = ["build", "--target", "aarch64-unknown-uefi", "@@split(BUILD_FLAGS, )", "@@split(UEFI_CRATES, )"]
 
+[tasks.build-riscv64]
+description = """Builds patina_paging crate as UEFI target.
+
+Example:
+    `cargo make build-riscv64`
+    `cargo make -p release build-riscv64`
+"""
+clear = true
+command = "cargo"
+args = ["build", "--target", "riscv64-target.json", "@@split(BUILD_FLAGS, )", "@@split(UEFI_CRATES, )"]
+
+
 [tasks.check_json]
 description = "Checks rust code for errors with results in JSON. Example `cargo make check_json`"
 clear = true
